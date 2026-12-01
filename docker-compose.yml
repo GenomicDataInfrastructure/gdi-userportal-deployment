@@ -242,10 +242,9 @@ services:
 
 
   # Dispatcher Integration Service: sends catalogue metadata to the National Dispatcher.
-  # Set DIS_BUILD_CONTEXT in the dev .env to deploy another branch or tag.
   dispatcher-integration-service:
     build:
-      context: ${DIS_BUILD_CONTEXT:-https://github.com/GenomicDataInfrastructure/dispatcher-integration-service.git}
+      context: ghcr.io/genomicdatainfrastructure/dispatcher-integration-service:main
     restart: unless-stopped
     env_file:
       - .env
