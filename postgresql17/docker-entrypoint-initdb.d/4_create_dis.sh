@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# SPDX-FileCopyrightText: 2024 PNED G.I.E.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+set -e
+
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" <<-EOSQL
+    CREATE ROLE "$DIS_DB_USER" NOSUPERUSER CREATEDB CREATEROLE LOGIN PASSWORD '$DIS_DB_PASSWORD';
+    CREATE DATABASE "$DIS_DB" OWNER "$DIS_DB_USER" ENCODING 'utf-8';
+EOSQL
