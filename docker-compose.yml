@@ -243,8 +243,7 @@ services:
 
   # Dispatcher Integration Service: sends catalogue metadata to the National Dispatcher.
   dispatcher-integration-service:
-    build:
-      context: ghcr.io/genomicdatainfrastructure/dispatcher-integration-service:main
+    image: ghcr.io/genomicdatainfrastructure/dispatcher-integration-service:main
     restart: unless-stopped
     env_file:
       - .env
