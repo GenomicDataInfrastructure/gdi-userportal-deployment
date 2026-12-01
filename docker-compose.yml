@@ -239,3 +239,37 @@ services:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "curl", "-o", "/dev/null", "http://localhost:8080/q/health"]
+
+
+  # Dispatcher Integration Service: sends catalogue metadata to the National Dispatcher.
+  # Set DIS_BUILD_CONTEXT in the dev .env to deploy another branch or tag.
+  dispatcher-integration-service:
+    build:
+      context: ${DIS_BUILD_CONTEXT:-https://github.com/GenomicDataInfrastructure/dispatcher-integration-service.git}
+    restart: unless-stopped
+    env_file:
+      - .env
+      - .env.secrets
+    environment:
+      <<: *lnds-trust-env
+      NODE_OPTIONS: --use-openssl-ca
+      HOST: 0.0.0.0
+      PORT: 8080
+    volumes:
+      - ./truststore/ca-bundle.pem:/etc/lnds/ca-bundle.pem:ro
+    # The dashboard and status API have no login, so the service is not routed
+    # through nginx. Reach it from the VM: ssh -L 8090:127.0.0.1:8090 <dev VM>
+    ports:
+      - 127.0.0.1:8090:8080
+    depends_on:
+      dis-postgres:
+        condition: service_healthy
+      ckan:
+        condition: service_healthy
+    healthcheck:
+      # 127.0.0.1, not localhost: in Alpine localhost resolves to ::1 and the service listens on IPv4 only.
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/ready"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
