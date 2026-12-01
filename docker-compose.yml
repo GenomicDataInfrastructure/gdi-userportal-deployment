@@ -262,9 +262,9 @@ services:
     ports:
       - 127.0.0.1:8090:8080
     depends_on:
-      dis-postgres:
-        condition: service_healthy
       ckan:
+        condition: service_healthy
+      frontend:
         condition: service_healthy
     healthcheck:
       # 127.0.0.1, not localhost: in Alpine localhost resolves to ::1 and the service listens on IPv4 only.
