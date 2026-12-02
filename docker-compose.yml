@@ -188,7 +188,7 @@ services:
     environment:
       # ART-31067 / CVE-2026-114938: retain until the bundled JDK is confirmed fixed.
       JAVA_TOOL_OPTIONS: "${JAVA_TOOL_OPTIONS:-} -XX:-UseBASE64Intrinsics"
-    image: cscfi/rems:v2.41@sha256:2b34f183f617ef890ab4fc6209512bbd3c4399f8054f8532b8b25d1850d7743c
+    image: cscfi/rems:v2.42@sha256:ecee938a9482587c091000003e0495d6f3b2be530b26d96197f538aa3aca493b
     env_file:
       - .env
       - .env.secrets
