@@ -155,7 +155,7 @@ services:
       start_period: 60s
 
   kong:
-    image: kong/kong-gateway:3.13.0.11@sha256:58423624bb31b185dfc08e973d80164d98c4792c742da2bc9942ec74ced61d9e
+    image: kong/kong-gateway:3.16.0.5@sha256:e5a14cb43cc4b6e95d6770667d3c65fb4668e39737ae4d2f26525cd80996e3e5
     restart: unless-stopped
     depends_on:
       dataset-discovery-service:
