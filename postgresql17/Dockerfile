@@ -4,5 +4,12 @@
 
 FROM docker.io/postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
 
+# The image's gosu is built with Go 1.24.6, below the CVE-2026-111943 fix (1.26.10 / 1.27.3), and no
+# postgres:17 alpine build ships a newer one yet. The entrypoint only runs `gosu postgres ...`;
+# su-exec (Alpine, written in C) takes the same arguments, so it replaces gosu under the same path.
+RUN apk add --no-cache su-exec \
+ && ln -sf "$(command -v su-exec)" /usr/local/bin/gosu \
+ && gosu postgres true
+
 # Include extra setup scripts (eg datastore)
 COPY --chown=postgres:postgres docker-entrypoint-initdb.d /docker-entrypoint-initdb.d
