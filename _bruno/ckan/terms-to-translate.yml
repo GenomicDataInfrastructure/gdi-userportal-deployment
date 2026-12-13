@@ -1,0 +1,45 @@
+info:
+  name: Terms to translate
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{ckanUrl}}/api/3/action/gdi_terms_to_translate"
+  headers:
+    - name: Authorization
+      value: "{{ckanToken}}"
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "package": {
+          "theme": [
+            "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+          ],
+          "language": [
+            "http://publications.europa.eu/resource/authority/language/ENG"
+          ],
+          "access_rights": "http://publications.europa.eu/resource/authority/access-right/RESTRICTED",
+          "resources": [
+            {
+              "format": "http://publications.europa.eu/resource/authority/file-type/CSV"
+            }
+          ]
+        }
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  New in ckanext-gdi-userportal v1.15. The values of a dataset that are vocabulary terms with a label, as the dataset schema marks them (`translate` fields, in the dataset and its distributions). The harvesters use it to store the labels before saving a dataset.
+
+  - Sysadmins only: needs `ckanToken`.
+  - Body: `package`, a dataset as a dict (for example the `result` of `package_show`); it is not changed.
+  - Answer: `{"terms": [...]}`, sorted.

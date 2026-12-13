@@ -1,0 +1,40 @@
+info:
+  name: Search datasets
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{apiGatewayUrl}}/discovery/api/v1/datasets/search"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+          "query": "COVID",
+          "facets": [
+              {
+                  "facetGroup": "ckan",
+                  "facet": "theme",
+                  "value": "http://purl.bioontology.org/ontology/ICD10CM/U07.1"
+              },
+              {
+                  "facetGroup": "ckan",
+                  "facet": "theme",
+                  "value": "http://purl.org/zonmw/covid19/10006"
+              },
+              {
+                  "facetGroup": "ckan",
+                  "facet": "tags",
+                  "value": "COVID-19"
+              }
+          ]
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,8 @@
+info:
+  name: Access management service
+  type: folder
+  seq: 2
+
+docs:
+  content: The access management service, called directly.
+  type: text/markdown

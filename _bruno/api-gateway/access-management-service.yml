@@ -1,0 +1,14 @@
+info:
+  name: "Access management: applications"
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{apiGatewayUrl}}/daam/api/v1/applications"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

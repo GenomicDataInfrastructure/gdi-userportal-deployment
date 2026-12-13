@@ -1,0 +1,22 @@
+opencollection: 1.0.0
+
+info:
+  name: GDI User Portal
+
+docs:
+  content: |-
+    Requests against the services of this deployment. Pick an environment (top right):
+
+    - `local`: the hostnames of a local deployment (`*.local.onemilliongenomes.eu`).
+    - `dev`: the dev deployment (`*.portal.dev.gdi.lu`).
+    - `rehearsal`: the CKAN of the local runbook rehearsal (`http://127.0.0.1:15000`).
+
+    `ckanToken` is a secret: set it in the environment (a CKAN API token of a sysadmin, from your user page in
+    CKAN, *API Tokens*). Bruno keeps its value on your machine, never in these files.
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

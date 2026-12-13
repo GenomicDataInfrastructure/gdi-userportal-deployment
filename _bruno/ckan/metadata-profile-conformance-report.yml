@@ -1,0 +1,33 @@
+info:
+  name: Metadata profile conformance report
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{ckanUrl}}/api/3/action/gdi_metadata_profile_conformance_report?max_items=100"
+  headers:
+    - name: Authorization
+      value: "{{ckanToken}}"
+  params:
+    - name: max_items
+      value: "100"
+      type: query
+    - name: profile
+      value: gdi_current
+      type: query
+      disabled: true
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  New in ckanext-gdi-userportal v1.15. The datasets that do not conform to the enabled metadata profiles, per profile, computed from the search on every call.
+
+  - Sysadmins only: needs `ckanToken`.
+  - `profile` (optional, disabled here): limit the report to one enabled profile; a profile that is not enabled is a validation error.
+  - `max_items` (default 1000): the most items listed per profile and class; a cut section is marked `truncated`. Counts are totals either way.
+  - CLI equivalent, listing everything: `ckan gdi-userportal profiles conformance`.

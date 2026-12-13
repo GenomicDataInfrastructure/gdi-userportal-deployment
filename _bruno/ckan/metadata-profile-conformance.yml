@@ -1,0 +1,26 @@
+info:
+  name: Metadata profile conformance
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{ckanUrl}}/api/3/action/gdi_metadata_profile_conformance?id={{datasetId}}"
+  params:
+    - name: id
+      value: "{{datasetId}}"
+      type: query
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  New in ckanext-gdi-userportal v1.15. Which enabled metadata profiles a dataset or dataset series satisfies, computed on every call.
+
+  - `id`: id or name of a dataset or dataset series.
+  - Anyone who can read the dataset can call it (no token needed for a public dataset).
+  - `profiles` answers for every enabled profile; `applicable_profiles` and `basis` say which count for this record; `conformant_profiles` lists only applicable ones. `distributions` answers per distribution.
+  - With only `gdi_current` enabled (dev today) every record conforms: `gdi_current` has no mandatory properties.

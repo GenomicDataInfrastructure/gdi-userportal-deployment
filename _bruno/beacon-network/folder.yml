@@ -1,0 +1,8 @@
+info:
+  name: Beacon network
+  type: folder
+  seq: 3
+
+docs:
+  content: The public EGA beacon network demo.
+  type: text/markdown
