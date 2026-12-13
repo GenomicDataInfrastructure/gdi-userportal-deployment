@@ -1,0 +1,44 @@
+info:
+  name: "Create source: HealthDCAT-AP R8 example: AGORA"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{ckanUrl}}/api/3/action/harvest_source_create"
+  headers:
+    - name: Authorization
+      value: "{{ckanToken}}"
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "name": "healthdcat-r8-agora",
+        "title": "HealthDCAT-AP R8 example: AGORA",
+        "url": "https://data.health.europa.eu/healthdcat-ap/releases/release-8/html/examples/EPRDR/AGORA.ttl",
+        "source_type": "dcat_rdf",
+        "owner_org": "{{ckanOrg}}",
+        "frequency": "MANUAL",
+        "config": "{\"metadata_profile\":\"healthdcat_r8\",\"rdf_format\":\"text/turtle\"}"
+      }
+
+runtime:
+  actions:
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: res.body.result.id
+        method: jsonq
+      variable:
+        name: r8AgoraSourceId
+        scope: runtime
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "A `dcat_rdf` source for https://data.health.europa.eu/healthdcat-ap/releases/release-8/html/examples/EPRDR/AGORA.ttl, with `metadata_profile: healthdcat_r8` so it is parsed as R8. Sysadmin. Stores the source id in `r8AgoraSourceId`. CKAN refuses the profile if R8 is not enabled."

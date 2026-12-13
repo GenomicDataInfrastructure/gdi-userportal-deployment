@@ -10,5 +10,9 @@ variables:
     value: https://beacon-network-backend-demo.ega-archive.org/beacon-network
   - name: datasetId
     value: ""
+  - name: ckanOrg
+    value: ""
+  - name: r8DatasetId
+    value: cross-border-oncology-ehr-cohort-2024
   - secret: true
     name: ckanToken

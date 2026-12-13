@@ -1,0 +1,21 @@
+info:
+  name: "CKAN: HealthDCAT-AP R8 test"
+  type: folder
+  seq: 6
+
+docs:
+  content: |-
+    Harvest the two official HealthDCAT-AP Release 8 examples and inspect the result. Needs CKAN with
+    `GDI_METADATA_PROFILES="gdi_current healthdcat_r8"` (dev runbook step 8), a sysadmin `ckanToken` and `ckanOrg`, the
+    organisation that will own the two test sources.
+
+    Run in order: 1-2 create the sources (once; a second run answers 409, then run 3-4 to get their ids), 5-6 start a
+    harvest, 7 lists the R8 datasets, 8-9 inspect one (`r8DatasetId`). Each source adds one dataset; cron marks the job
+    finished at the next quarter hour.
+
+    Expected in this mode (`gdi_current` first): the R8-only fields are filled, conformance basis `source`, conformant to
+    `healthdcat_r8`. Logged and dropped: telephone and opening hours of the publisher and the HDAB, and a quality
+    annotation without an IRI target.
+
+    Remove the test data afterwards: `harvest_source_clear` then `harvest_source_delete` with the source id.
+  type: text/markdown

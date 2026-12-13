@@ -1,0 +1,20 @@
+info:
+  name: "Conformance: R8 dataset"
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{ckanUrl}}/api/3/action/gdi_metadata_profile_conformance?id={{r8DatasetId}}"
+  params:
+    - name: id
+      value: "{{r8DatasetId}}"
+      type: query
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: 'Expect `basis: source`, `applicable_profiles: ["healthdcat_r8"]` and `conformant_profiles: ["healthdcat_r8"]`.'

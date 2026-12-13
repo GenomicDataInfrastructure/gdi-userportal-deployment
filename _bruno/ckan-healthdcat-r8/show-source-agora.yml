@@ -1,0 +1,34 @@
+info:
+  name: "Show source: HealthDCAT-AP R8 example: AGORA"
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{ckanUrl}}/api/3/action/harvest_source_show?id=healthdcat-r8-agora"
+  headers:
+    - name: Authorization
+      value: "{{ckanToken}}"
+  params:
+    - name: id
+      value: healthdcat-r8-agora
+      type: query
+
+runtime:
+  actions:
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: res.body.result.id
+        method: jsonq
+      variable:
+        name: r8AgoraSourceId
+        scope: runtime
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: The source, its config and `status.last_job` (status and counts). Stores the source id in `r8AgoraSourceId`.
