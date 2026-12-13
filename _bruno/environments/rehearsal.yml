@@ -1,0 +1,14 @@
+name: rehearsal
+variables:
+  - name: ckanUrl
+    value: http://127.0.0.1:15000
+  - name: apiGatewayUrl
+    value: http://api.local.onemilliongenomes.eu
+  - name: accessManagementUrl
+    value: http://localhost:8180
+  - name: beaconNetworkUrl
+    value: https://beacon-network-backend-demo.ega-archive.org/beacon-network
+  - name: datasetId
+    value: hand-made-dataset
+  - secret: true
+    name: ckanToken

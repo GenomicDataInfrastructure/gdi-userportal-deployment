@@ -1,0 +1,8 @@
+info:
+  name: CKAN
+  type: folder
+  seq: 1
+
+docs:
+  content: The CKAN API, called directly on the catalogue host. The last three requests are the actions added in ckanext-gdi-userportal v1.15 (metadata profiles).
+  type: text/markdown

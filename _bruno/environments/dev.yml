@@ -1,0 +1,14 @@
+name: dev
+variables:
+  - name: ckanUrl
+    value: https://catalogue.portal.dev.gdi.lu
+  - name: apiGatewayUrl
+    value: https://api.portal.dev.gdi.lu
+  - name: accessManagementUrl
+    value: https://api.portal.dev.gdi.lu/daam
+  - name: beaconNetworkUrl
+    value: https://beacon-network-backend-demo.ega-archive.org/beacon-network
+  - name: datasetId
+    value: ""
+  - secret: true
+    name: ckanToken

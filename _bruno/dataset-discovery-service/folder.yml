@@ -1,0 +1,8 @@
+info:
+  name: Dataset discovery service
+  type: folder
+  seq: 4
+
+docs:
+  content: The dataset discovery service, through the API gateway.
+  type: text/markdown

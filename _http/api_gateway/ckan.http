@@ -1,5 +1,0 @@
-### SPDX-FileCopyrightText: 2024 PNED G.I.E.
-###
-### SPDX-License-Identifier: Apache-2.0
-
-GET http://api.local.onemilliongenomes.eu/ckan/api/3/action/package_search?start=0&rows=5

@@ -1,5 +1,0 @@
-### SPDX-FileCopyrightText: 2024 PNED G.I.E.
-###
-### SPDX-License-Identifier: Apache-2.0
-
-GET http://localhost:8180/api/v1/applications

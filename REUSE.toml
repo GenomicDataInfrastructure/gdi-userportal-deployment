@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 PNED G.I.E.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+version = 1
+
+# The Bruno collection: Bruno rewrites these files when you save a request in the app, and drops comments.
+[[annotations]]
+path = "_bruno/**"
+SPDX-FileCopyrightText = "2026 PNED G.I.E."
+SPDX-License-Identifier = "Apache-2.0"

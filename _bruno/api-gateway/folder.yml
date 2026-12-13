@@ -1,0 +1,8 @@
+info:
+  name: API gateway
+  type: folder
+  seq: 5
+
+docs:
+  content: The same services through the Kong API gateway.
+  type: text/markdown
