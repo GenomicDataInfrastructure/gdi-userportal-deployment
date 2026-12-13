@@ -1,0 +1,28 @@
+info:
+  name: "Harvest: HealthDCAT-AP R8 example: AGORA"
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{ckanUrl}}/api/3/action/harvest_job_create"
+  headers:
+    - name: Authorization
+      value: "{{ckanToken}}"
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "source_id": "{{r8AgoraSourceId}}",
+        "run": true
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Starts a harvest job now (it needs the source id, not the name: run request 2 or 4 first). Sysadmin. Refused while a job of the source is still running."

@@ -1,0 +1,44 @@
+info:
+  name: "Create source: HealthDCAT-AP R8 example"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{ckanUrl}}/api/3/action/harvest_source_create"
+  headers:
+    - name: Authorization
+      value: "{{ckanToken}}"
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "name": "healthdcat-r8-example",
+        "title": "HealthDCAT-AP R8 example",
+        "url": "https://data.health.europa.eu/healthdcat-ap/releases/release-8/html/examples/example-healthdcat-dataset.ttl",
+        "source_type": "dcat_rdf",
+        "owner_org": "{{ckanOrg}}",
+        "frequency": "MANUAL",
+        "config": "{\"metadata_profile\":\"healthdcat_r8\",\"rdf_format\":\"text/turtle\"}"
+      }
+
+runtime:
+  actions:
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: res.body.result.id
+        method: jsonq
+      variable:
+        name: r8ExampleSourceId
+        scope: runtime
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "A `dcat_rdf` source for https://data.health.europa.eu/healthdcat-ap/releases/release-8/html/examples/example-healthdcat-dataset.ttl, with `metadata_profile: healthdcat_r8` so it is parsed as R8. Sysadmin. Stores the source id in `r8ExampleSourceId`. CKAN refuses the profile if R8 is not enabled."
