@@ -9,12 +9,14 @@ services:
     url: http://access-management-service:8080/
     routes:
       - name: access-management-service-route
+        protocols: [http, https]
         paths:
           - /daam/
   - name: dataset-discovery-service
     url: http://dataset-discovery-service:8080/
     routes:
       - name: dataset-discovery-service-route
+        protocols: [http, https]
         paths:
           - /discovery/
 
