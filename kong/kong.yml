@@ -11,12 +11,16 @@ services:
       - name: access-management-service-route
         paths:
           - /daam/
+        protocols:
+          - http
   - name: dataset-discovery-service
     url: http://dataset-discovery-service:8080/
     routes:
       - name: dataset-discovery-service-route
         paths:
           - /discovery/
+        protocols:
+          - http
 
 # CVE-2026-111497: AMS and DDS ship brotli4j. Reject Brotli request bodies
 # and never ask the upstreams for a Brotli response.
