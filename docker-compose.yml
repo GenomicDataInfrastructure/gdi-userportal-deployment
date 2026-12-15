@@ -255,10 +255,8 @@ services:
       PORT: 8080
     volumes:
       - ./truststore/ca-bundle.pem:/etc/lnds/ca-bundle.pem:ro
-    # The dashboard and status API have no login, so the service is not routed
-    # through nginx. Reach it from the VM: ssh -L 8090:127.0.0.1:8090 <dev VM>
     ports:
-      - 127.0.0.1:8090:8080
+      - 8090:8080
     depends_on:
       ckan:
         condition: service_healthy
