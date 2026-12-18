@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-FROM docker.io/postgres:17.12-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67
+FROM docker.io/postgres:19.0-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
 
 # The image's gosu is built with Go 1.24.6, below the CVE-2026-111943 fix (1.26.10 / 1.27.3), and no
 # postgres:17 alpine build ships a newer one yet. The entrypoint only runs `gosu postgres ...`;
