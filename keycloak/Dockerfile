@@ -6,7 +6,7 @@
 # curl rootfs matches the image it's copied into, also when building on arm64 (e.g. Apple Silicon).
 
 # First stage: Install curl
-FROM --platform=linux/amd64 registry.access.redhat.com/ubi9:1797314927@sha256:27cd4d7a9fb967d498008b5d1691b4d867d2c391d5e1a55bdfd36c8b3164a83b AS ubi-micro-build
+FROM --platform=linux/amd64 registry.access.redhat.com/ubi9:1798025760@sha256:2d21cd0f4df65ece0483d3c4469887d09070077ebef20efb9f3da67016718096 AS ubi-micro-build
 RUN mkdir -p /mnt/rootfs
 RUN dnf install --installroot /mnt/rootfs curl --releasever 9 --setopt install_weak_deps=false --nodocs -y && \
     dnf --installroot /mnt/rootfs clean all && \
